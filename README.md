@@ -44,4 +44,4 @@ Liens `https://www.amazon.fr/s?k=mot-cle&tag=amalys-21`, générés par `src/lib
 - Root directory : `/`
 - Production branch : `main`
 - Node : 22 (fichier `.node-version`)
-- Variable : `SITE_URL=https://votre-projet.pages.dev`
+- Variable : `SITE_URL=https://vetementsgrossesse.pages.dev`

@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 // URL publique du site. À définir dans Cloudflare Pages (Variables d'environnement : SITE_URL)
 // ou à modifier ici une fois l'adresse *.pages.dev connue (puis plus tard, le domaine définitif).
-const SITE_URL = process.env.SITE_URL || 'https://douce-attente.pages.dev';
+const SITE_URL = process.env.SITE_URL || 'https://vetementsgrossesse.pages.dev';
 
 export default defineConfig({
   site: SITE_URL,
