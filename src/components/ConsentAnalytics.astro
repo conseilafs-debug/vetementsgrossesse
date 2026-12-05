@@ -1,0 +1,44 @@
+---
+import { SITE } from '../config';
+const id = SITE.ga4Id;
+---
+{id && (
+  <>
+    <div id="consent-banner" class="consent" role="dialog" aria-label="Consentement aux cookies de mesure d’audience" hidden>
+      <p>Nous aimerions mesurer l’audience du site avec Google Analytics. Aucun traceur n’est déposé sans votre accord. <a href="/politique-de-cookies/">En savoir plus</a>.</p>
+      <div class="consent-actions">
+        <button type="button" id="consent-accept" class="btn">Accepter</button>
+        <button type="button" id="consent-refuse" class="btn btn-ghost">Refuser</button>
+      </div>
+    </div>
+    <script define:vars={{ id }}>
+      (function () {
+        var KEY = 'consent-ga4';
+        var banner = document.getElementById('consent-banner');
+        function load() {
+          if (window.__gaLoaded) return;
+          window.__gaLoaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+          document.head.appendChild(s);
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { window.dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', id, { anonymize_ip: true });
+        }
+        var stored = null;
+        try { stored = localStorage.getItem(KEY); } catch (e) {}
+        if (stored === 'yes') load();
+        else if (stored !== 'no' && banner) banner.hidden = false;
+        function choose(v) {
+          try { localStorage.setItem(KEY, v); } catch (e) {}
+          if (banner) banner.hidden = true;
+          if (v === 'yes') load();
+        }
+        document.getElementById('consent-accept')?.addEventListener('click', function () { choose('yes'); });
+        document.getElementById('consent-refuse')?.addEventListener('click', function () { choose('no'); });
+      })();
+    </script>
+  </>
+)}

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" font-family="Georgia, 'Times New Roman', serif">
+  <rect width="640" height="340" fill="#FFFCF8"/>
+  <rect x="12" y="12" width="616" height="316" rx="18" fill="#F7F1EA"/>
+  <defs>
+    <g id="sil-head">
+      <circle cx="0" cy="-64" r="15" fill="#EBD3C6"/>
+      <path d="M-16 -66a16 16 0 0 1 32 0c-8-6-22-6-32 0z" fill="#454545"/>
+      <rect x="-4.5" y="-50" width="9" height="12" fill="#EBD3C6"/>
+    </g>
+    <g id="sil-legs">
+      <rect x="-16" y="40" width="13" height="92" rx="6.5" fill="#EBD3C6"/>
+      <rect x="3" y="40" width="13" height="92" rx="6.5" fill="#EBD3C6"/>
+    </g>
+  </defs>
+
+  <!-- Robe -->
+  <g transform="translate(88 128)">
+    <use href="#sil-legs"/>
+    <path d="M-20 -40q20-8 40 0l5 32q16 38 18 72h-86q2-34 18-72z" fill="#C58F82"/>
+    <circle cx="0" cy="10" r="3" fill="#F7F1EA" opacity=".0"/>
+    <use href="#sil-head"/>
+  </g>
+  <!-- Jean + haut -->
+  <g transform="translate(248 128)">
+    <use href="#sil-legs"/>
+    <path d="M-30 30h60l-4 92h-23l-3-60-3 60h-23z" fill="#8EA2B6"/>
+    <path d="M-22 -40q22-8 44 0l8 26q4 20-2 40h-56q-6-20-2-40z" fill="#E8C9C9"/>
+    <use href="#sil-head"/>
+  </g>
+  <!-- Legging + tunique -->
+  <g transform="translate(408 128)">
+    <rect x="-16" y="40" width="13" height="92" rx="6.5" fill="#454545"/>
+    <rect x="3" y="40" width="13" height="92" rx="6.5" fill="#454545"/>
+    <path d="M-22 -40q22-8 44 0l6 30q6 30 2 64h-60q-4-34 2-64z" fill="#A9B5A0"/>
+    <use href="#sil-head"/>
+  </g>
+  <!-- Manteau -->
+  <g transform="translate(568 128)">
+    <use href="#sil-legs"/>
+    <path d="M-20 -42q20-8 40 0l12 50q6 44 6 84h-76q0-40 6-84z" fill="#9A5B4E"/>
+    <path d="M-10 -40l10 20 10-20z" fill="#F7F1EA"/>
+    <path d="M0 -20v102" stroke="#7f4a3f" stroke-width="3"/>
+    <use href="#sil-head"/>
+  </g>
+
+  <g fill="#454545" text-anchor="middle" font-size="20" font-weight="bold">
+    <text x="88" y="290">Robe</text>
+    <text x="248" y="290">Jean et haut</text>
+    <text x="408" y="290">Legging et tunique</text>
+    <text x="568" y="290">Manteau</text>
+  </g>
+  <g fill="#5b5b5b" text-anchor="middle" font-size="15">
+    <text x="88" y="312">jersey stretch</text>
+    <text x="248" y="312">taille adaptée</text>
+    <text x="408" y="312">confort au quotidien</text>
+    <text x="568" y="312">coupe ample</text>
+  </g>
+</svg>

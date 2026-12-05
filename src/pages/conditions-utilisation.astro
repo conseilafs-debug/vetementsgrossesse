@@ -1,0 +1,54 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config';
+---
+<PageLayout
+  title="Conditions d’utilisation"
+  description={`Conditions générales d’utilisation de ${SITE.brand} : accès au site, contenus, liens affiliés, responsabilité et propriété intellectuelle.`}
+>
+  <h2>1. Objet</h2>
+  <p>
+    Les présentes conditions encadrent l’accès au site {SITE.brand} et son utilisation. En naviguant sur le site, vous acceptez ces conditions.
+  </p>
+
+  <h2>2. Nature du site</h2>
+  <p>
+    Le site est un média d’information et de conseils sur les vêtements de grossesse, d’allaitement et d’après-accouchement. Il ne vend aucun produit : les achats éventuels se font sur des sites tiers, notamment Amazon.fr, selon leurs propres conditions de vente.
+  </p>
+
+  <h2>3. Contenus informatifs, pas d’avis médical</h2>
+  <p>
+    Les contenus sont fournis à titre d’information générale. Ils ne remplacent en aucun cas l’avis, le diagnostic ou le suivi d’un médecin, d’une sage-femme ou de tout autre professionnel de santé. En cas de doute, de gêne ou de symptôme, consultez un professionnel.
+  </p>
+
+  <h2>4. Liens affiliés</h2>
+  <p>
+    Certains liens présents sur ce site sont des liens affiliés Amazon. En passant par ces liens, vous pouvez soutenir le fonctionnement du site sans frais supplémentaires pour vous. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. Les prix, disponibilités et caractéristiques sont ceux affichés par le vendeur sur le site marchand, qui seuls font foi.
+  </p>
+
+  <h2>5. Exactitude des informations</h2>
+  <p>
+    Nous nous efforçons de publier des contenus exacts et à jour, sans garantie d’exhaustivité. Les tailles, coupes et matières varient selon les marques : vérifiez toujours les informations de la fiche produit et le guide des tailles du fabricant avant d’acheter.
+  </p>
+
+  <h2>6. Propriété intellectuelle</h2>
+  <p>
+    Les contenus du site sont protégés. Toute reproduction ou réutilisation sans autorisation est interdite, hors courtes citations avec mention de la source. Voir les <a href="/mentions-legales/">mentions légales</a>.
+  </p>
+
+  <h2>7. Responsabilité</h2>
+  <p>
+    L’éditeur ne saurait être tenu responsable des dommages résultant de l’utilisation des informations du site, de l’indisponibilité temporaire du site ou du contenu de sites tiers vers lesquels il renvoie.
+  </p>
+
+  <h2>8. Données personnelles</h2>
+  <p>
+    Le traitement des données est décrit dans la <a href="/politique-de-confidentialite/">politique de confidentialité</a> et la <a href="/politique-de-cookies/">politique de cookies</a>.
+  </p>
+
+  <h2>9. Modification et droit applicable</h2>
+  <p>
+    Les conditions peuvent être modifiées à tout moment ; la version publiée sur cette page est celle en vigueur. Elles sont régies par le droit français.
+  </p>
+  <p>Contact : <a href={`mailto:${SITE.publisher.email}`}>{SITE.publisher.email}</a>.</p>
+</PageLayout>

@@ -1,0 +1,64 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config';
+---
+<PageLayout
+  title="Mentions légales"
+  description={`Mentions légales du site ${SITE.brand} : éditeur, directeur de la publication, hébergeur et informations juridiques.`}
+>
+  <h2>Éditeur du site</h2>
+  <p>
+    Le site (<mark class="placeholder">{SITE.legalName}</mark>) est édité par Tiffany Lesieur EI, sous le nom commercial Athéna Office (entreprise individuelle, micro-entreprise).
+  </p>
+  <p>
+    <strong>Adresse :</strong><br />
+    2 résidence Pierre Jacques, rue des Chardonnerets, 62600 Groffliers, France
+  </p>
+  <p><strong>SIREN :</strong> 105 858 328</p>
+  <p>TVA non applicable, art. 293 B du CGI.</p>
+  <p><strong>Contact :</strong> <a href={`mailto:${SITE.publisher.email}`}>{SITE.publisher.email}</a></p>
+  <p><strong>Directeur de la publication :</strong> Philippe Lesieur</p>
+
+  <h2>Hébergement</h2>
+  <p>
+    Cloudflare, Inc.<br />
+    101 Townsend St<br />
+    San Francisco, CA 94107<br />
+    États-Unis.
+  </p>
+  <p>Site : <a href="https://www.cloudflare.com/" rel="noopener">https://www.cloudflare.com/</a></p>
+
+  <h2>Objet du site</h2>
+  <p>
+    Ce site est un média éditorial d’information et de conseils sur les vêtements de grossesse, d’allaitement et d’après-accouchement. Il ne vend aucun produit et ne propose pas de service de paiement en ligne.
+  </p>
+
+  <h2>Affiliation</h2>
+  <p>
+    Certains liens présents sur ce site sont des liens affiliés Amazon. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. Le détail de notre démarche est présenté sur la page <a href="/transparence-affiliation/">Transparence et affiliation</a>.
+  </p>
+
+  <h2>Propriété intellectuelle</h2>
+  <p>
+    L’ensemble des contenus du site (textes, structure, illustrations vectorielles, mise en page) est protégé par le droit de la propriété intellectuelle. Toute reproduction, représentation ou adaptation, totale ou partielle, sans autorisation écrite préalable de l’éditeur est interdite, sous réserve des courtes citations autorisées par la loi avec mention de la source et un lien vers la page d’origine.
+  </p>
+  <p>
+    Les marques, logos et noms de produits cités appartiennent à leurs propriétaires respectifs. Amazon et le logo Amazon sont des marques d’Amazon.com, Inc. ou de ses filiales.
+  </p>
+
+  <h2>Responsabilité</h2>
+  <p>
+    Les informations publiées ont un caractère général et informatif. Elles ne constituent en aucun cas un avis médical, juridique ou financier et ne remplacent pas la consultation d’un professionnel de santé. L’éditeur s’efforce de publier des informations exactes et à jour, mais ne peut garantir l’absence d’erreur ou d’omission.
+  </p>
+  <p>
+    Les liens externes, notamment vers Amazon.fr, renvoient vers des sites sur lesquels l’éditeur n’exerce aucun contrôle ; il n’est pas responsable de leur contenu, de leurs prix, de leurs disponibilités ou de leurs conditions de vente.
+  </p>
+
+  <h2>Données personnelles</h2>
+  <p>
+    Le traitement des données personnelles est décrit dans la <a href="/politique-de-confidentialite/">politique de confidentialité</a>. L’utilisation des cookies et traceurs est décrite dans la <a href="/politique-de-cookies/">politique de cookies</a>.
+  </p>
+
+  <h2>Droit applicable</h2>
+  <p>Le présent site et ses mentions légales sont soumis au droit français. En cas de litige, et à défaut de résolution amiable, les tribunaux français sont compétents.</p>
+</PageLayout>

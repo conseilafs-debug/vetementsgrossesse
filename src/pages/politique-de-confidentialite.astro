@@ -1,0 +1,50 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config';
+---
+<PageLayout
+  title="Politique de confidentialité"
+  description={`Comment ${SITE.brand} traite vos données personnelles : données collectées, finalités, durée de conservation et exercice de vos droits (RGPD).`}
+  lead="Nous collectons très peu de données. Voici lesquelles, pourquoi et comment exercer vos droits."
+>
+  <h2>Responsable du traitement</h2>
+  <p>
+    Le responsable du traitement est Tiffany Lesieur EI, exerçant sous le nom commercial Athéna Office, 2 résidence Pierre Jacques, rue des Chardonnerets, 62600 Groffliers, France (SIREN 105 858 328). Contact : <a href={`mailto:${SITE.publisher.email}`}>{SITE.publisher.email}</a>.
+  </p>
+
+  <h2>Les données que nous traitons</h2>
+  <h3>Navigation sur le site</h3>
+  <p>
+    Le site est un site statique, sans compte utilisateur, sans formulaire en ligne et sans base de données de visiteurs. Comme tout service d’hébergement web, l’hébergeur (Cloudflare, Inc.) peut traiter des données techniques liées à votre connexion (adresse IP, date et heure, pages demandées, type de navigateur) afin d’acheminer les pages, d’assurer la sécurité et de prévenir les abus.
+  </p>
+  <h3>Messages que vous nous envoyez</h3>
+  <p>
+    Si vous nous écrivez par e-mail, nous traitons votre adresse e-mail et le contenu de votre message pour vous répondre. La base légale est l’intérêt légitime de répondre aux demandes que l’on nous adresse. Les messages sont conservés le temps nécessaire au traitement de votre demande, puis supprimés ou archivés pour une durée limitée lorsque cela est nécessaire.
+  </p>
+  <h3>Recherche interne</h3>
+  <p>
+    La recherche du site fonctionne dans votre navigateur à partir d’un index public. Les termes que vous saisissez ne sont pas envoyés à un serveur de recherche ni enregistrés.
+  </p>
+
+  <h2>Mesure d’audience et cookies</h2>
+  <p>
+    Aucun outil de mesure d’audience ni aucun cookie publicitaire n’est activé par défaut. Si nous en activons un à l’avenir, il ne sera chargé qu’après votre consentement explicite. Plus de détails dans la <a href="/politique-de-cookies/">politique de cookies</a>.
+  </p>
+
+  <h2>Liens vers Amazon.fr</h2>
+  <p>
+    Ce site contient des liens affiliés vers Amazon.fr. Lorsque vous cliquez sur l’un d’eux, vous quittez notre site : Amazon applique alors sa propre politique de confidentialité et ses propres cookies, notamment pour attribuer un achat éventuel au programme Partenaires. Nous n’avons pas accès à vos données de compte ou d’achat Amazon, seulement à des statistiques agrégées fournies par le programme.
+  </p>
+
+  <h2>Destinataires et transferts</h2>
+  <p>
+    Vos données ne sont ni vendues, ni louées. Elles peuvent être traitées par notre hébergeur (Cloudflare, Inc., société américaine) qui met en œuvre des garanties de transfert prévues par la réglementation européenne, notamment des clauses contractuelles types ou le cadre de certification applicable.
+  </p>
+
+  <h2>Vos droits</h2>
+  <p>Conformément au règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés, vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité de vos données. Pour les exercer, écrivez-nous à <a href={`mailto:${SITE.publisher.email}`}>{SITE.publisher.email}</a>.</p>
+  <p>Si vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous pouvez introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr/" rel="noopener">www.cnil.fr</a>).</p>
+
+  <h2>Mise à jour</h2>
+  <p>Cette politique peut évoluer, notamment si de nouvelles fonctionnalités sont ajoutées au site. La version en vigueur est toujours celle publiée sur cette page.</p>
+</PageLayout>

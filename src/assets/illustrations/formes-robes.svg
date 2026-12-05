@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" font-family="Georgia, 'Times New Roman', serif">
+  <rect width="640" height="340" fill="#FFFCF8"/>
+  <rect x="12" y="12" width="616" height="316" rx="18" fill="#F7F1EA"/>
+  <defs>
+    <g id="rob-head">
+      <circle cx="0" cy="-64" r="15" fill="#EBD3C6"/>
+      <path d="M-16 -66a16 16 0 0 1 32 0c-8-6-22-6-32 0z" fill="#454545"/>
+      <rect x="-4.5" y="-50" width="9" height="12" fill="#EBD3C6"/>
+    </g>
+  </defs>
+
+  <!-- Empire -->
+  <g transform="translate(88 120)">
+    <rect x="-14" y="80" width="11" height="50" rx="5" fill="#EBD3C6"/><rect x="3" y="80" width="11" height="50" rx="5" fill="#EBD3C6"/>
+    <path d="M-18 -40q18-8 36 0l3 20h-42z" fill="#E8C9C9"/>
+    <path d="M-21 -20h42q22 52 26 104h-94q4-52 26-104z" fill="#C58F82"/>
+    <path d="M-21 -20h42" stroke="#9A5B4E" stroke-width="3"/>
+    <use href="#rob-head"/>
+  </g>
+  <!-- Portefeuille -->
+  <g transform="translate(248 120)">
+    <rect x="-14" y="80" width="11" height="50" rx="5" fill="#EBD3C6"/><rect x="3" y="80" width="11" height="50" rx="5" fill="#EBD3C6"/>
+    <path d="M-19 -40q19-8 38 0l6 46q16 40 18 78h-86q2-38 18-78z" fill="#A9B5A0"/>
+    <path d="M-17 -40l22 46M17 -40l-22 46" stroke="#566649" stroke-width="3" fill="none"/>
+    <path d="M-30 14q30 10 60 0" stroke="#566649" stroke-width="3" fill="none"/>
+    <use href="#rob-head"/>
+  </g>
+  <!-- Trapèze -->
+  <g transform="translate(408 120)">
+    <rect x="-14" y="80" width="11" height="50" rx="5" fill="#EBD3C6"/><rect x="3" y="80" width="11" height="50" rx="5" fill="#EBD3C6"/>
+    <path d="M-18 -40q18-8 36 0l40 124h-116z" fill="#E8C9C9"/>
+    <path d="M-30 74h60" stroke="#C58F82" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+    <use href="#rob-head"/>
+  </g>
+  <!-- Longue fluide -->
+  <g transform="translate(568 120)">
+    <rect x="-14" y="118" width="11" height="14" rx="5" fill="#EBD3C6"/><rect x="3" y="118" width="11" height="14" rx="5" fill="#EBD3C6"/>
+    <path d="M-18 -40q18-8 36 0q14 30 12 66q8 48 14 108h-88q6-60 14-108-2-36 12-66z" fill="#9A5B4E"/>
+    <path d="M-18 40q4 40 -2 90M0 30v100M18 40q-4 40 2 90" stroke="#7f4a3f" stroke-width="2" fill="none" opacity=".6"/>
+    <use href="#rob-head"/>
+  </g>
+
+  <g fill="#454545" text-anchor="middle" font-size="20" font-weight="bold">
+    <text x="88" y="290">Empire</text>
+    <text x="248" y="290">Portefeuille</text>
+    <text x="408" y="290">Trapèze</text>
+    <text x="568" y="290">Longue fluide</text>
+  </g>
+  <g fill="#5b5b5b" text-anchor="middle" font-size="15">
+    <text x="88" y="312">taille sous la poitrine</text>
+    <text x="248" y="312">s’ajuste au ventre</text>
+    <text x="408" y="312">évolue sans serrer</text>
+    <text x="568" y="312">allure habillée</text>
+  </g>
+</svg>

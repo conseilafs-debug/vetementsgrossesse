@@ -1,0 +1,36 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config';
+---
+<PageLayout
+  title="Politique de cookies"
+  description={`Utilisation des cookies et traceurs sur ${SITE.brand} : aucun cookie non essentiel n’est déposé sans votre consentement.`}
+  lead="Ce site n’utilise aucun cookie publicitaire ni outil de mesure d’audience par défaut."
+>
+  <h2>Qu’est-ce qu’un cookie ?</h2>
+  <p>
+    Un cookie ou un traceur est un petit fichier enregistré sur votre appareil lors de la visite d’un site. Certains sont indispensables au fonctionnement du site ; d’autres servent à mesurer l’audience ou à personnaliser la publicité, et nécessitent votre consentement.
+  </p>
+
+  <h2>Ce que fait ce site aujourd’hui</h2>
+  <ul>
+    <li><strong>Aucun cookie publicitaire.</strong> Le site n’affiche pas de publicité et ne dépose pas de traceur publicitaire.</li>
+    <li><strong>Aucun outil de mesure d’audience actif.</strong> Aucun script d’analyse n’est chargé par défaut.</li>
+    <li><strong>Aucun cookie déposé par le site.</strong> Pour cette raison, aucun bandeau de consentement n’est affiché actuellement.</li>
+  </ul>
+
+  <h2>Si nous activons la mesure d’audience</h2>
+  <p>
+    Nous pourrons, à l’avenir, utiliser Google Analytics 4 pour comprendre quelles pages sont utiles. Dans ce cas, un bandeau vous demandera votre accord avant tout chargement de l’outil. Vous pourrez accepter ou refuser aussi facilement, et votre choix sera mémorisé dans votre navigateur. En cas de refus, aucun traceur d’analyse ne sera chargé.
+  </p>
+
+  <h2>Liens vers des sites tiers</h2>
+  <p>
+    Lorsque vous cliquez sur un lien vers Amazon.fr, vous quittez notre site. Amazon peut alors déposer ses propres cookies, dont certains servent à attribuer un achat éventuel au Programme Partenaires, conformément à sa politique de cookies. Nous n’exerçons aucun contrôle sur ces cookies ; nous vous invitons à consulter les informations fournies par Amazon.
+  </p>
+
+  <h2>Gérer vos préférences</h2>
+  <p>
+    Vous pouvez à tout moment supprimer ou bloquer les cookies depuis les réglages de votre navigateur. Pour les principaux navigateurs, les pages d’aide expliquent comment procéder. Pour toute question : <a href={`mailto:${SITE.publisher.email}`}>{SITE.publisher.email}</a>. Voir aussi la <a href="/politique-de-confidentialite/">politique de confidentialité</a>.
+  </p>
+</PageLayout>

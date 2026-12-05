@@ -1,0 +1,14 @@
+---
+interface Props { name: string; alt: string; caption?: string; class?: string }
+const { name, alt, caption, class: extra } = Astro.props;
+
+const svgs = import.meta.glob('../assets/illustrations/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const raw = svgs[`../assets/illustrations/${name}.svg`];
+if (!raw) throw new Error(`Illustration introuvable : ${name}`);
+const safeAlt = alt.replace(/"/g, '&quot;');
+const svg = raw.replace('<svg ', `<svg role="img" aria-label="${safeAlt}" focusable="false" `);
+---
+<figure class:list={['illustration', extra]}>
+  <div class="illustration-art" set:html={svg} />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

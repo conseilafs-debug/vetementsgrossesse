@@ -1,0 +1,26 @@
+---
+import BaseLayout from './BaseLayout.astro';
+interface Props {
+  title: string;
+  description: string;
+  lead?: string;
+  pageType?: 'WebPage' | 'AboutPage' | 'ContactPage';
+}
+const { title, description, lead, pageType = 'WebPage' } = Astro.props;
+---
+<BaseLayout
+  title={title}
+  description={description}
+  pageType={pageType}
+  breadcrumbs={[{ name: 'Accueil', href: '/' }, { name: title }]}
+>
+  <div class="container page">
+    <header class="page-head">
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+    </header>
+    <div class="prose prose-wide">
+      <slot />
+    </div>
+  </div>
+</BaseLayout>

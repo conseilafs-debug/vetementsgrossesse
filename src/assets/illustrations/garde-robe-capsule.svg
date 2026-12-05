@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" font-family="Georgia, 'Times New Roman', serif">
+  <rect width="640" height="340" fill="#FFFCF8"/>
+  <rect x="12" y="12" width="616" height="316" rx="18" fill="#F7F1EA"/>
+  <path d="M36 52h568" stroke="#454545" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- chaque pièce est suspendue à la barre -->
+  <g stroke="#454545" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M78 52v8m0 0l-22 14h44z"/><path d="M161 52v8m0 0l-22 14h44z"/><path d="M244 52v8m0 0l-22 14h44z"/>
+    <path d="M327 52v8m0 0l-22 14h44z"/><path d="M410 52v8m0 0l-22 14h44z"/><path d="M493 52v8m0 0l-22 14h44z"/>
+    <path d="M576 52v8m0 0l-22 14h44z"/>
+  </g>
+
+  <!-- Jean -->
+  <path d="M56 78h44l-2 120H85l-7-84-7 84H58z" fill="#8EA2B6"/>
+  <!-- Legging -->
+  <path d="M141 78h40l-6 120h-12l-2-84-2 84h-12z" fill="#454545"/>
+  <!-- T-shirt -->
+  <path d="M222 80q8-6 14-6 8 8 16 0 6 0 14 6l10 24-12 5v60h-52v-60l-12-5z" fill="#E8C9C9"/>
+  <!-- Tunique -->
+  <path d="M305 80q8-6 14-6 8 8 16 0 6 0 14 6l10 24-12 5 4 90h-62l4-90-12-5z" fill="#A9B5A0"/>
+  <!-- Robe -->
+  <path d="M388 78q10-5 22-5t22 5l4 40q14 40 16 84h-84q2-44 16-84z" fill="#C58F82"/>
+  <!-- Cardigan -->
+  <path d="M471 80q8-6 14-6 8 10 16 10t16-10q6 0 14 6l10 24-12 5v66h-58v-66l-12-5z" fill="#F4E4E2" stroke="#C58F82" stroke-width="2"/>
+  <path d="M501 84v96" stroke="#C58F82" stroke-width="2"/>
+  <!-- Manteau -->
+  <path d="M554 80q8-6 14-6 8 8 16 0 6 0 14 6l10 24-12 5 6 100h-76l6-100-12-5z" fill="#9A5B4E"/>
+
+  <g fill="#454545" text-anchor="middle" font-size="17" font-weight="bold">
+    <text x="78" y="228">Jean</text>
+    <text x="161" y="228">Legging</text>
+    <text x="244" y="228">T-shirt</text>
+    <text x="327" y="228">Tunique</text>
+    <text x="410" y="228">Robe</text>
+    <text x="493" y="228">Cardigan</text>
+    <text x="576" y="228">Manteau</text>
+  </g>
+  <text x="320" y="284" text-anchor="middle" font-size="20" fill="#9A5B4E" font-weight="bold">Une dizaine de pièces qui se combinent entre elles</text>
+  <text x="320" y="308" text-anchor="middle" font-size="15" fill="#5b5b5b">coloris neutres et quelques touches de douceur</text>
+</svg>

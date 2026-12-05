@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCategories, pagesForCategory } from '../../lib/content';
+const categories = await getCategories();
+const counts = await Promise.all(categories.map(async (c) => (await pagesForCategory(c.id)).length));
+---
+<BaseLayout
+  title="Toutes les catégories de vêtements de grossesse"
+  description="Pantalons, robes, leggings, hauts, soutiens-gorge, allaitement, pyjamas, manteaux, maillots, grande taille, saisons et après-accouchement : retrouvez toutes nos catégories."
+  pageType="CollectionPage"
+  breadcrumbs={[{ name: 'Accueil', href: '/' }, { name: 'Catégories' }]}
+>
+  <div class="container page">
+    <header class="page-head">
+      <h1>Toutes les catégories de vêtements de grossesse</h1>
+      <p class="lead">Treize thématiques pour retrouver rapidement les conseils, articles et guides d’achat qui vous concernent.</p>
+    </header>
+    <div class="cat-grid">
+      {categories.map((c, i) => (
+        <a class="cat-card" href={`/categories/${c.id}/`}>
+          <strong>{c.data.short}</strong>
+          <span>{c.data.description}</span>
+          <span><em>{counts[i]} contenu{counts[i] > 1 ? 's' : ''}</em></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

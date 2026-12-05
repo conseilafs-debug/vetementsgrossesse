@@ -1,0 +1,37 @@
+---
+import { amazonSearchUrl } from '../lib/amazon';
+interface Props {
+  produits: { nom: string; q: string; description: string; avantages: string[]; verifier: string[]; profil: string }[];
+}
+const { produits } = Astro.props;
+---
+{produits.length > 0 && (
+  <section class="products" aria-labelledby="selection-amazon">
+    <h2 id="selection-amazon">Où chercher ces pièces sur Amazon.fr</h2>
+    <p class="products-intro">
+      Les boutons ci-dessous ouvrent une recherche ciblée sur Amazon.fr. Nous ne présentons ni prix, ni notes, ni disponibilités : ces informations varient et se vérifient directement sur la fiche du produit choisi.
+    </p>
+    <div class="products-grid">
+      {produits.map((p) => (
+        <article class="product">
+          <h3>{p.nom}</h3>
+          <p>{p.description}</p>
+          <div class="product-cols">
+            <div>
+              <p class="product-label">Avantages</p>
+              <ul class="ticks">{p.avantages.map((a) => <li>{a}</li>)}</ul>
+            </div>
+            <div>
+              <p class="product-label">À vérifier avant achat</p>
+              <ul class="checks">{p.verifier.map((a) => <li>{a}</li>)}</ul>
+            </div>
+          </div>
+          <p class="product-profile"><strong>Convient à :</strong> {p.profil}</p>
+          <a class="btn btn-amazon" href={amazonSearchUrl(p.q)} target="_blank" rel="sponsored nofollow noopener" data-affiliate="amazon">
+            Voir sur Amazon<span class="sr-only"> : {p.nom} (s’ouvre dans un nouvel onglet)</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+)}

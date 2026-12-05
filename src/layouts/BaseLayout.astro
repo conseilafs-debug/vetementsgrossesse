@@ -1,0 +1,86 @@
+---
+import '../styles/global.css';
+import { SITE } from '../config';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import BackToTop from '../components/BackToTop.astro';
+import ConsentAnalytics from '../components/ConsentAnalytics.astro';
+import { origin, organizationNode, websiteNode, breadcrumbNode, type Crumb } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Titre complet de la balise <title> (sinon : titre + nom du site) */
+  fullTitle?: string;
+  ogType?: 'website' | 'article';
+  pageType?: 'WebPage' | 'CollectionPage' | 'AboutPage' | 'ContactPage' | 'SearchResultsPage';
+  breadcrumbs?: Crumb[];
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+  isHome?: boolean;
+}
+
+const { title, description, fullTitle, ogType = 'website', pageType = 'WebPage', breadcrumbs, schema = [], noindex = false, isHome = false } = Astro.props;
+
+const base = origin(Astro.site);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const pageTitle = fullTitle ?? (isHome ? title : `${title} | ${SITE.brand}`);
+
+const graph: Record<string, unknown>[] = [
+  organizationNode(base),
+  websiteNode(base),
+  {
+    '@type': pageType,
+    '@id': `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: SITE.lang,
+    isPartOf: { '@id': `${base}/#website` },
+  },
+  ...schema,
+];
+if (breadcrumbs && breadcrumbs.length > 1) graph.push(breadcrumbNode(base, breadcrumbs, canonical));
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#E8C9C9" />
+    {SITE.gscVerification && <meta name="google-site-verification" content={SITE.gscVerification} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={SITE.brand} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <Header />
+    <main id="contenu" tabindex="-1">
+      {breadcrumbs && breadcrumbs.length > 1 && (
+        <div class="container"><Breadcrumbs items={breadcrumbs} /></div>
+      )}
+      <slot />
+    </main>
+    <Footer />
+    <BackToTop />
+    <ConsentAnalytics />
+  </body>
+</html>

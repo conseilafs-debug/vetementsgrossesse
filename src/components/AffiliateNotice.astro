@@ -1,0 +1,10 @@
+---
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<aside class:list={['affiliate-notice', { compact }]} aria-label="Transparence sur l’affiliation">
+  <p>Certains liens présents sur ce site sont des liens affiliés Amazon. En passant par ces liens, vous pouvez soutenir le fonctionnement du site sans frais supplémentaires pour vous.</p>
+  {!compact && (
+    <p>En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. <a href="/transparence-affiliation/">En savoir plus sur notre démarche</a>.</p>
+  )}
+</aside>

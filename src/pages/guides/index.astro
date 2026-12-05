@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import AffiliateNotice from '../../components/AffiliateNotice.astro';
+import { getGuides } from '../../lib/content';
+const guides = await getGuides();
+---
+<BaseLayout
+  title="Guides d’achat des vêtements de grossesse"
+  description="Huit guides d’achat détaillés : jeans, leggings, robes, soutiens-gorge, vêtements d’allaitement, pyjamas, manteaux et maillots de bain de grossesse."
+  pageType="CollectionPage"
+  breadcrumbs={[{ name: 'Accueil', href: '/' }, { name: 'Guides d’achat' }]}
+>
+  <div class="container page">
+    <header class="page-head">
+      <h1>Guides d’achat des vêtements de grossesse</h1>
+      <p class="lead">Pour comprendre les différences entre les produits et choisir ce qui vous convient vraiment, avant d’acheter.</p>
+    </header>
+    <div class="card-grid">
+      {guides.map((g) => <ArticleCard entry={g} />)}
+    </div>
+    <AffiliateNotice />
+  </div>
+</BaseLayout>

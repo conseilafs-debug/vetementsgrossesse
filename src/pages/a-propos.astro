@@ -1,0 +1,41 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config';
+---
+<PageLayout
+  title="À propos"
+  pageType="AboutPage"
+  description={`Découvrez la mission, la démarche éditoriale et le fonctionnement de ${SITE.brand}, un guide français des vêtements de grossesse.`}
+  lead="Un guide pour s’habiller confortablement pendant la grossesse, l’allaitement et l’après-naissance."
+>
+  <h2>Notre mission</h2>
+  <p>
+    {SITE.brand} accompagne les femmes enceintes qui se demandent quoi porter, quand acheter et comment choisir. Le site réunit des articles pratiques, des guides d’achat et des repères simples pour s’habiller avec confort, sans se ruiner et sans s’éparpiller.
+  </p>
+
+  <h2>Notre démarche éditoriale</h2>
+  <ul>
+    <li><strong>Des questions concrètes.</strong> Chaque article répond à une interrogation précise : à quel moment passer aux vêtements de grossesse, comment choisir sa taille, comment s’habiller en hiver.</li>
+    <li><strong>Des informations prudentes.</strong> Les sujets liés au confort, au corps et à la maternité sont traités avec mesure. Nos contenus ne remplacent jamais l’avis d’un médecin ou d’une sage-femme.</li>
+    <li><strong>Des illustrations originales.</strong> Les schémas du site sont dessinés en SVG. Nous n’utilisons ni photographies, ni images de banques d’images.</li>
+    <li><strong>Aucun faux avis.</strong> Nous n’affichons ni note, ni nombre d’avis, ni prix inventés. Les liens vers Amazon.fr sont des recherches ciblées, pas des références présentées comme testées.</li>
+  </ul>
+
+  <h2>Ce que nous ne faisons pas</h2>
+  <p>
+    Nous ne testons pas physiquement les produits et nous ne prétendons pas le faire. Nos guides d’achat expliquent les différences entre types de vêtements, les critères à observer et les points à vérifier ; ils ne constituent pas des tests de marques ou de modèles.
+  </p>
+
+  <h2>Qui édite le site ?</h2>
+  <p>
+    Le site est édité par {SITE.publisher.name}, sous le nom commercial {SITE.publisher.tradeName}. Les informations complètes figurent dans les <a href="/mentions-legales/">mentions légales</a>.
+  </p>
+
+  <h2>Financement du site</h2>
+  <p>
+    {SITE.brand} participe au Programme Partenaires d’Amazon EU. Lorsque vous achetez après avoir cliqué sur un lien affilié, le site peut percevoir une commission, sans frais supplémentaires pour vous. Cette démarche est détaillée sur la page <a href="/transparence-affiliation/">Transparence et affiliation</a>.
+  </p>
+
+  <h2>Nous écrire</h2>
+  <p>Une erreur, une suggestion de sujet ? Rendez-vous sur la page <a href="/contact/">Contact</a>.</p>
+</PageLayout>

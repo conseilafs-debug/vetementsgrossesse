@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCategories } from '../lib/content';
+const categories = await getCategories();
+---
+<BaseLayout title="Page introuvable" description="Cette page n’existe pas ou a été déplacée. Retrouvez nos articles, guides d’achat et catégories sur les vêtements de grossesse." noindex>
+  <div class="container notfound">
+    <p class="eyebrow">Erreur 404</p>
+    <h1>Cette page est introuvable</h1>
+    <p>Le lien est peut-être erroné ou la page a été déplacée. Voici de quoi reprendre votre lecture.</p>
+    <p>
+      <a class="btn" href="/">Retour à l’accueil</a>
+      <a class="btn btn-ghost" href="/recherche/">Rechercher</a>
+    </p>
+    <h2>Les catégories</h2>
+    <div class="cat-grid" style="text-align:left">
+      {categories.map((c) => <a class="cat-card" href={`/categories/${c.id}/`}><strong>{c.data.short}</strong></a>)}
+    </div>
+  </div>
+</BaseLayout>

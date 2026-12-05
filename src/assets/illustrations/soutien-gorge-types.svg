@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" font-family="Georgia, 'Times New Roman', serif">
+  <rect width="640" height="340" fill="#FFFCF8"/>
+  <rect x="12" y="12" width="616" height="316" rx="18" fill="#F7F1EA"/>
+  <defs>
+    <path id="sg-cups" d="M-48 -8q0 42 24 42t24-42zM0 -8q0 42 24 42t24-42z"/>
+  </defs>
+
+  <!-- Sans armature -->
+  <g transform="translate(88 140)">
+    <path d="M-34 -8l8-52M34 -8l-8-52" stroke="#C58F82" stroke-width="6" stroke-linecap="round"/>
+    <use href="#sg-cups" fill="#E8C9C9"/>
+    <path d="M-48 -8q48 12 96 0" stroke="#C58F82" stroke-width="3" fill="none"/>
+  </g>
+  <!-- Brassière de nuit -->
+  <g transform="translate(248 140)">
+    <path d="M-36 -62l10 56M36 -62l-10 56" stroke="#A9B5A0" stroke-width="14" stroke-linecap="round"/>
+    <path d="M-50 -14q50 -16 100 0l4 54q-54 18-108 0z" fill="#A9B5A0"/>
+    <path d="M-50 40q50 18 100 0" stroke="#566649" stroke-width="3" fill="none"/>
+  </g>
+  <!-- Soutien maintenu -->
+  <g transform="translate(408 140)">
+    <path d="M-34 -8l8-52M34 -8l-8-52" stroke="#9A5B4E" stroke-width="10" stroke-linecap="round"/>
+    <use href="#sg-cups" fill="#C58F82"/>
+    <path d="M-56 34q56 18 112 0v18q-56 18-112 0z" fill="#9A5B4E"/>
+  </g>
+  <!-- Allaitement à clips -->
+  <g transform="translate(568 140)">
+    <path d="M-34 -8l8-52M34 -8l-8-52" stroke="#C58F82" stroke-width="6" stroke-linecap="round"/>
+    <use href="#sg-cups" fill="#F4E4E2" stroke="#C58F82" stroke-width="2"/>
+    <path d="M-48 -8l48 14 48-14" stroke="#C58F82" stroke-width="2" fill="none"/>
+    <rect x="-40" y="-26" width="14" height="12" rx="3" fill="#9A5B4E"/>
+    <rect x="26" y="-26" width="14" height="12" rx="3" fill="#9A5B4E"/>
+  </g>
+
+  <g fill="#454545" text-anchor="middle" font-size="20" font-weight="bold">
+    <text x="88" y="270">Sans armature</text>
+    <text x="248" y="270">Brassière</text>
+    <text x="408" y="270">Maintien</text>
+    <text x="568" y="270">À clips</text>
+  </g>
+  <g fill="#5b5b5b" text-anchor="middle" font-size="15">
+    <text x="88" y="292">souple au quotidien</text>
+    <text x="248" y="292">pour la nuit, le repos</text>
+    <text x="408" y="292">bande large, bretelles</text>
+    <text x="568" y="292">pour l’allaitement</text>
+  </g>
+</svg>

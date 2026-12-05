@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import Illustration from '../components/Illustration.astro';
+import AffiliateNotice from '../components/AffiliateNotice.astro';
+import { SITE } from '../config';
+import { getArticles, getGuides, getCategories } from '../lib/content';
+
+const articles = await getArticles();
+const guides = await getGuides();
+const categories = await getCategories();
+const latest = articles.slice(0, 6);
+---
+<BaseLayout
+  isHome
+  title="Bien s’habiller pendant la grossesse, mois après mois"
+  fullTitle={`${SITE.brand} — Vêtements de grossesse : conseils et guides d’achat`}
+  description="Conseils concrets, guides d’achat et idées de tenues pour bien s’habiller pendant la grossesse, l’allaitement et l’après-accouchement, de la première semaine au dernier trimestre."
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Le guide des vêtements de grossesse</p>
+        <h1>Bien s’habiller pendant la grossesse, mois après mois</h1>
+        <p class="tagline">{SITE.tagline}</p>
+        <p>
+          Les vêtements de grossesse ne se résument pas à une taille au-dessus. Entre les premiers inconforts, le ventre qui s’arrondit, la chaleur de l’été, le froid de l’hiver, puis l’allaitement et l’après-naissance, les besoins changent à chaque étape. Ici, vous trouvez des conseils clairs, des guides d’achat détaillés et des repères pour acheter juste, sans vous disperser.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="/articles/habiller-premiers-mois-grossesse/">Commencer par les premiers mois</a>
+          <a class="btn btn-ghost" href="/guides/">Voir les guides d’achat</a>
+        </div>
+      </div>
+      <Illustration
+        name="silhouettes-tenues"
+        alt="Quatre silhouettes de femmes enceintes portant une robe, un jean avec un haut, un legging avec une tunique et un manteau"
+        caption="Quelques tenues de base pour la grossesse : robe, jean, legging et manteau."
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="acces-categories">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="acces-categories">Accès rapide par catégorie</h2>
+        <p>Choisissez le type de vêtement qui vous intéresse : chaque page rassemble une introduction, des conseils pratiques et nos articles et guides associés.</p>
+      </div>
+      <div class="cat-grid">
+        {categories.map((c) => (
+          <a class="cat-card" href={`/categories/${c.id}/`}>
+            <strong>{c.data.short}</strong>
+            <span>{c.data.description}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="derniers-articles">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">À la une</p>
+        <h2 id="derniers-articles">Les derniers articles publiés</h2>
+        <p>Des réponses précises à des questions concrètes : quoi porter, quand, comment choisir sa taille, comment dépenser moins.</p>
+      </div>
+      <div class="card-grid">
+        {latest.map((a) => <ArticleCard entry={a} />)}
+      </div>
+      <p style="margin-top:1.5rem"><a class="more-link" href="/articles/">Voir tous les articles →</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="guides-populaires">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Guides d’achat</p>
+        <h2 id="guides-populaires">Les guides d’achat populaires</h2>
+        <p>Pour comprendre les différences entre les modèles, les coupes et les matières avant de choisir.</p>
+      </div>
+      <div class="card-grid">
+        {guides.map((g) => <ArticleCard entry={g} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section sage" aria-labelledby="indispensables">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">L’essentiel</p>
+        <h2 id="indispensables">Les vêtements indispensables pendant la grossesse</h2>
+        <p>Inutile de renouveler toute sa garde-robe. Une base courte, bien choisie et facile à combiner suffit généralement à traverser les neuf mois :</p>
+        <ul class="check-list">
+          <li>un ou deux pantalons ou jeans avec une taille adaptée au ventre ;</li>
+          <li>des leggings doux et opaques, pour la maison comme pour la ville ;</li>
+          <li>quelques hauts longs et extensibles, faciles à superposer ;</li>
+          <li>une ou deux robes qui accompagnent l’évolution du ventre ;</li>
+          <li>des soutiens-gorge confortables, qui suivent les changements de la poitrine ;</li>
+          <li>une veste ou un manteau ample, adapté à la saison.</li>
+        </ul>
+        <p>
+          <a class="more-link" href="/articles/vetements-premiere-grossesse/">Que faut-il acheter pour une première grossesse ?</a><br />
+          <a class="more-link" href="/articles/garde-robe-grossesse-minimaliste/">Composer une garde-robe minimaliste</a>
+        </p>
+      </div>
+      <Illustration
+        name="garde-robe-capsule"
+        alt="Sept vêtements suspendus à une barre : jean, legging, t-shirt, tunique, robe, cardigan et manteau, formant une garde-robe capsule de grossesse"
+        caption="Une garde-robe capsule : peu de pièces, beaucoup de combinaisons."
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="allaitement">
+    <div class="container split">
+      <Illustration
+        name="ouvertures-allaitement"
+        alt="Quatre hauts d’allaitement avec leurs ouvertures : boutonné, croisé, superposé et fente discrète"
+        caption="Les principales ouvertures des hauts d’allaitement."
+      />
+      <div>
+        <p class="eyebrow">Après la naissance</p>
+        <h2 id="allaitement">Les vêtements d’allaitement</h2>
+        <p>
+          Allaiter au quotidien demande des vêtements qui s’ouvrent facilement, sans se dévêtir, et qui restent confortables pour un corps en pleine transition. Hauts boutonnés, croisés, superposés ou à fentes discrètes : chaque modèle répond à un usage différent.
+        </p>
+        <p>
+          <a class="more-link" href="/articles/vetements-pour-allaiter/">Quels vêtements acheter pour allaiter ?</a><br />
+          <a class="more-link" href="/guides/vetements-allaitement/">Guide d’achat des vêtements d’allaitement</a><br />
+          <a class="more-link" href="/categories/allaitement/">Toute la catégorie allaitement</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rose" aria-labelledby="petit-prix">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Budget maîtrisé</p>
+        <h2 id="petit-prix">Les vêtements de grossesse à petit prix</h2>
+        <p>
+          On porte ces vêtements quelques mois seulement : il est tout à fait possible de s’habiller confortablement sans dépenser beaucoup. Seconde main, prêt entre proches, pièces non spécifiques extensibles, achats concentrés sur les basiques qui servent le plus souvent : nos astuces vous aident à fixer vos priorités.
+        </p>
+        <p>
+          <a class="btn" href="/articles/habiller-enceinte-petit-budget/">S’habiller enceinte sans dépenser une fortune</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="mission">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Notre mission</p>
+        <h2 id="mission">Un guide clair, honnête et rassurant</h2>
+        <p>
+          {SITE.brand} a pour mission d’aider les femmes enceintes à s’habiller confortablement, à leur façon, avec des informations compréhensibles et prudentes. Nous expliquons, nous comparons des types de produits et nous indiquons les points à vérifier avant d’acheter. Nous ne présentons ni faux avis, ni fausses notes, ni prix inventés, et nous ne remplaçons jamais l’avis d’un professionnel de santé.
+        </p>
+        <p><a class="more-link" href="/a-propos/">En savoir plus sur le site</a> · <a class="more-link" href="/transparence-affiliation/">Transparence et affiliation</a></p>
+      </div>
+      <AffiliateNotice />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,18 @@
+{
+  "name": "site-vetements-de-grossesse",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site éditorial statique français sur les vêtements de grossesse (Astro + Cloudflare Pages)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "qc": "node scripts/qc.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.0",
+    "astro": "^5.0.0"
+  },
+  "engines": { "node": ">=20.3.0" }
+}

@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Recherche"
+  description="Recherchez un article, un guide d’achat ou une catégorie sur les vêtements de grossesse."
+  pageType="SearchResultsPage"
+  noindex
+  breadcrumbs={[{ name: 'Accueil', href: '/' }, { name: 'Recherche' }]}
+>
+  <div class="container page">
+    <header class="page-head">
+      <h1>Rechercher sur le site</h1>
+    </header>
+    <form class="search-page-form" action="/recherche/" method="get" role="search">
+      <label class="sr-only" for="q">Votre recherche</label>
+      <input id="q" type="search" name="q" placeholder="Ex. : jean, allaitement, été, taille…" autocomplete="off" />
+      <button class="btn" type="submit">Rechercher</button>
+    </form>
+    <p id="search-status" role="status" aria-live="polite"></p>
+    <ul id="search-results" class="search-results"></ul>
+    <noscript><p>La recherche nécessite JavaScript. Vous pouvez parcourir les <a href="/articles/">articles</a>, les <a href="/guides/">guides d’achat</a> ou les <a href="/categories/">catégories</a>.</p></noscript>
+  </div>
+</BaseLayout>
+
+<script>
+  type Item = { t: string; d: string; u: string; k: string };
+  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const input = document.getElementById('q') as HTMLInputElement;
+  const list = document.getElementById('search-results') as HTMLUListElement;
+  const status = document.getElementById('search-status') as HTMLElement;
+  let data: Item[] | null = null;
+
+  async function load() {
+    if (!data) {
+      const r = await fetch('/search-index.json');
+      data = (await r.json()) as Item[];
+    }
+    return data;
+  }
+
+  async function run(q: string) {
+    list.innerHTML = '';
+    const terms = norm(q).split(/\s+/).filter((t) => t.length > 1);
+    if (!terms.length) { status.textContent = ''; return; }
+    const items = await load();
+    const scored = items
+      .map((i) => {
+        const title = norm(i.t);
+        const desc = norm(i.d);
+        let score = 0;
+        for (const t of terms) {
+          if (title.includes(t)) score += 3;
+          else if (desc.includes(t)) score += 1;
+          else return { i, score: 0 };
+        }
+        return { i, score };
+      })
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score);
+    status.textContent = scored.length
+      ? `${scored.length} résultat${scored.length > 1 ? 's' : ''} pour « ${q} »`
+      : `Aucun résultat pour « ${q} ». Essayez un mot plus court (ex. « jean », « robe », « allaitement »).`;
+    for (const { i } of scored) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = i.u;
+      a.textContent = i.t;
+      const kind = document.createElement('p');
+      kind.textContent = i.k + ' — ' + i.d;
+      li.append(a, kind);
+      list.append(li);
+    }
+  }
+
+  const initial = new URLSearchParams(location.search).get('q') ?? '';
+  input.value = initial;
+  if (initial) run(initial);
+  input.addEventListener('input', () => {
+    run(input.value);
+    const url = new URL(location.href);
+    if (input.value) url.searchParams.set('q', input.value); else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+  });
+</script>

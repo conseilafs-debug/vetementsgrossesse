@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" font-family="Georgia, 'Times New Roman', serif">
+  <rect width="640" height="340" fill="#FFFCF8"/>
+  <rect x="12" y="12" width="616" height="316" rx="18" fill="#F7F1EA"/>
+  <defs>
+    <g id="tri-head">
+      <circle cx="0" cy="-64" r="15" fill="#EBD3C6"/>
+      <path d="M-16 -66a16 16 0 0 1 32 0c-8-6-22-6-32 0z" fill="#454545"/>
+      <rect x="-4.5" y="-50" width="9" height="12" fill="#EBD3C6"/>
+    </g>
+    <g id="tri-legs">
+      <rect x="-16" y="40" width="13" height="96" rx="6.5" fill="#EBD3C6"/>
+      <rect x="3" y="40" width="13" height="96" rx="6.5" fill="#EBD3C6"/>
+    </g>
+  </defs>
+
+  <g transform="translate(130 128)">
+    <use href="#tri-legs"/>
+    <path d="M-23 -36q-8 30-5 58M23 -36q8 30 5 58" stroke="#EBD3C6" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <ellipse cx="0" cy="-2" rx="24" ry="42" fill="#E8C9C9"/>
+    <circle cx="0" cy="14" r="12" fill="#C58F82" opacity=".6"/>
+    <use href="#tri-head"/>
+  </g>
+  <g transform="translate(320 128)">
+    <use href="#tri-legs"/>
+    <path d="M-28 -36q-12 30-9 60M28 -36q12 30 9 60" stroke="#EBD3C6" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <ellipse cx="0" cy="-2" rx="29" ry="45" fill="#E8C9C9"/>
+    <circle cx="0" cy="14" r="26" fill="#C58F82" opacity=".6"/>
+    <use href="#tri-head"/>
+  </g>
+  <g transform="translate(510 128)">
+    <use href="#tri-legs"/>
+    <path d="M-38 -34q-16 32-12 64M38 -34q16 32 12 64" stroke="#EBD3C6" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <ellipse cx="0" cy="0" rx="38" ry="50" fill="#E8C9C9"/>
+    <circle cx="0" cy="16" r="40" fill="#C58F82" opacity=".6"/>
+    <use href="#tri-head"/>
+  </g>
+
+  <g fill="#454545" text-anchor="middle">
+    <text x="130" y="292" font-size="21" font-weight="bold">1er trimestre</text>
+    <text x="130" y="316" font-size="16" fill="#5b5b5b">mois 1 à 3</text>
+    <text x="320" y="292" font-size="21" font-weight="bold">2e trimestre</text>
+    <text x="320" y="316" font-size="16" fill="#5b5b5b">mois 4 à 6</text>
+    <text x="510" y="292" font-size="21" font-weight="bold">3e trimestre</text>
+    <text x="510" y="316" font-size="16" fill="#5b5b5b">mois 7 à 9</text>
+  </g>
+</svg>

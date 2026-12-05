@@ -1,0 +1,45 @@
+---
+import { SITE } from '../config';
+import { getCategories, getGuides } from '../lib/content';
+const categories = await getCategories();
+const guides = await getGuides();
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-col footer-about">
+      <p class="footer-brand">{SITE.brand}</p>
+      <p>{SITE.tagline}</p>
+      <p class="small">Contenus informatifs : ils ne remplacent pas l’avis d’un professionnel de santé.</p>
+    </div>
+    <nav class="footer-col" aria-label="Catégories">
+      <p class="footer-title">Catégories</p>
+      <ul>
+        {categories.map((c) => <li><a href={`/categories/${c.id}/`}>{c.data.short}</a></li>)}
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Guides d’achat">
+      <p class="footer-title">Guides d’achat</p>
+      <ul>
+        {guides.map((g) => <li><a href={`/guides/${g.id}/`}>{g.data.title}</a></li>)}
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Informations">
+      <p class="footer-title">Informations</p>
+      <ul>
+        <li><a href="/a-propos/">À propos</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/transparence-affiliation/">Transparence et affiliation</a></li>
+        <li><a href="/mentions-legales/">Mentions légales</a></li>
+        <li><a href="/politique-de-confidentialite/">Politique de confidentialité</a></li>
+        <li><a href="/politique-de-cookies/">Politique de cookies</a></li>
+        <li><a href="/conditions-utilisation/">Conditions d’utilisation</a></li>
+        <li><a href="/recherche/">Recherche</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>Certains liens présents sur ce site sont des liens affiliés Amazon. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises.</p>
+    <p>© {year} {SITE.brand} — site édité par {SITE.publisher.name} ({SITE.publisher.tradeName}).</p>
+  </div>
+</footer>

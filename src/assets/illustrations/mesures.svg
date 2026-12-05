@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" font-family="Georgia, 'Times New Roman', serif">
+  <rect width="640" height="340" fill="#FFFCF8"/>
+  <rect x="12" y="12" width="616" height="316" rx="18" fill="#F7F1EA"/>
+
+  <g transform="translate(190 0)">
+    <circle cx="0" cy="52" r="17" fill="#EBD3C6"/>
+    <path d="M-18 50a18 18 0 0 1 36 0c-9-7-25-7-36 0z" fill="#454545"/>
+    <rect x="-5" y="68" width="10" height="14" fill="#EBD3C6"/>
+    <path d="M-52 96q52-22 104 0l6 62q-8 64-58 64t-58-64z" fill="#E8C9C9"/>
+    <circle cx="0" cy="168" r="42" fill="#C58F82" opacity=".6"/>
+    <rect x="-30" y="226" width="26" height="92" rx="12" fill="#EBD3C6"/>
+    <rect x="4" y="226" width="26" height="92" rx="12" fill="#EBD3C6"/>
+  </g>
+
+  <g stroke="#9A5B4E" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round">
+    <path d="M120 116h140"/>
+    <path d="M130 144h120"/>
+    <path d="M118 176h144"/>
+    <path d="M124 226h132"/>
+  </g>
+  <g stroke="#C58F82" stroke-width="2"><path d="M262 116h40M252 144h50M264 176h38M258 226h44"/></g>
+  <g fill="#454545" font-size="20" font-weight="bold">
+    <text x="312" y="122">Poitrine</text>
+    <text x="312" y="150">Haut du ventre</text>
+    <text x="312" y="182">Ventre, point le plus large</text>
+    <text x="312" y="232">Hanches</text>
+  </g>
+  <g fill="#5b5b5b" font-size="15">
+    <text x="312" y="142">sous la poitrine, sans serrer</text>
+    <text x="312" y="200">à plat, mètre souple</text>
+  </g>
+  <text x="320" y="318" text-anchor="middle" font-size="15" fill="#5b5b5b">À mesurer avec un mètre souple, sur des sous-vêtements fins</text>
+</svg>

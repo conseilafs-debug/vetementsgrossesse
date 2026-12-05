@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" font-family="Georgia, 'Times New Roman', serif">
+  <rect width="640" height="340" fill="#FFFCF8"/>
+  <rect x="12" y="12" width="616" height="316" rx="18" fill="#F7F1EA"/>
+
+  <!-- Droit -->
+  <g transform="translate(88 150)">
+    <path d="M-30 -62h60l-2 182h-25l-3-124-3 124h-25z" fill="#8EA2B6"/>
+    <rect x="-31" y="-66" width="62" height="16" rx="6" fill="#E8C9C9"/>
+  </g>
+  <!-- Slim -->
+  <g transform="translate(248 150)">
+    <path d="M-30 -62h60l-10 182h-17l-3-124-3 124h-17z" fill="#8EA2B6"/>
+    <rect x="-31" y="-66" width="62" height="16" rx="6" fill="#E8C9C9"/>
+  </g>
+  <!-- Évasé -->
+  <g transform="translate(408 150)">
+    <path d="M-30 -62h60l6 182h-34l-2-124-2 124h-34z" fill="#8EA2B6"/>
+    <rect x="-31" y="-66" width="62" height="16" rx="6" fill="#E8C9C9"/>
+  </g>
+  <!-- Large -->
+  <g transform="translate(568 150)">
+    <path d="M-36 -62h72l0 182h-34l-2-124-2 124h-34z" fill="#8EA2B6"/>
+    <rect x="-37" y="-66" width="74" height="16" rx="6" fill="#E8C9C9"/>
+  </g>
+
+  <g fill="#454545" text-anchor="middle" font-size="21" font-weight="bold">
+    <text x="88" y="296">Droit</text>
+    <text x="248" y="296">Slim</text>
+    <text x="408" y="296">Évasé</text>
+    <text x="568" y="296">Large</text>
+  </g>
+  <g fill="#5b5b5b" text-anchor="middle" font-size="15">
+    <text x="88" y="318">polyvalent</text>
+    <text x="248" y="318">ajusté aux jambes</text>
+    <text x="408" y="318">équilibre le ventre</text>
+    <text x="568" y="318">très confortable</text>
+  </g>
+</svg>

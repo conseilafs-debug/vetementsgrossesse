@@ -1,0 +1,40 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import AffiliateNotice from '../components/AffiliateNotice.astro';
+import { SITE } from '../config';
+---
+<PageLayout
+  title="Transparence et affiliation"
+  description={`Comment ${SITE.brand} se finance : participation au Programme Partenaires Amazon, nature des liens affiliés et engagements éditoriaux.`}
+  lead="Nous vous expliquons simplement comment le site est financé et comment nous travaillons."
+>
+  <AffiliateNotice />
+
+  <h2>Le Programme Partenaires Amazon</h2>
+  <p>
+    {SITE.brand} participe au Programme Partenaires d’Amazon EU, un programme d’affiliation qui permet aux éditeurs de sites de percevoir une rémunération en créant des liens vers Amazon.fr. Lorsque vous cliquez sur un lien affilié puis achetez un article éligible, le site peut recevoir une commission, sans aucun supplément de prix pour vous.
+  </p>
+
+  <h2>Comment sont conçus les liens</h2>
+  <ul>
+    <li>Les liens affiliés pointent vers <strong>Amazon.fr</strong> et portent notre identifiant de suivi.</li>
+    <li>Il s’agit le plus souvent de <strong>recherches ciblées</strong> (par exemple « jean de grossesse »), et non de références de produits présentées comme testées ou vérifiées.</li>
+    <li>Les boutons concernés sont signalés par la mention « Voir sur Amazon » et portent l’attribut <em>sponsored</em>, qui indique aux moteurs de recherche qu’il s’agit de liens rémunérés.</li>
+  </ul>
+
+  <h2>Nos engagements éditoriaux</h2>
+  <ul>
+    <li><strong>Pas de faux avis, pas de fausses notes.</strong> Nous n’affichons aucune note, aucun nombre d’avis et aucun témoignage inventé.</li>
+    <li><strong>Pas de prix ni de disponibilités affichés.</strong> Ces informations changent en permanence ; seule la fiche du vendeur fait foi.</li>
+    <li><strong>Pas de test prétendu.</strong> Nous expliquons des types de produits et des critères de choix, nous ne prétendons pas avoir testé des modèles que nous n’avons pas essayés.</li>
+    <li><strong>Des conseils d’abord.</strong> Un contenu est rédigé pour répondre à la question de la lectrice ; un lien Amazon n’y figure que lorsqu’il apporte une réelle valeur.</li>
+    <li><strong>Prudence sur la santé.</strong> Aucune promesse médicale n’est faite à propos de ceintures, soutiens ou autres accessoires. Demandez conseil à votre professionnel de santé.</li>
+  </ul>
+
+  <h2>Mentions requises par le programme</h2>
+  <p>En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises.</p>
+  <p>Amazon et le logo Amazon sont des marques d’Amazon.com, Inc. ou de ses filiales. Ce site est un éditeur indépendant : il n’est ni géré, ni approuvé par Amazon.</p>
+
+  <h2>Une question ?</h2>
+  <p>Écrivez-nous via la page <a href="/contact/">Contact</a>. Pour en savoir plus sur le traitement des données lors d’un clic vers Amazon, consultez la <a href="/politique-de-confidentialite/">politique de confidentialité</a>.</p>
+</PageLayout>

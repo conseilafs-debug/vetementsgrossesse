@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" font-family="Georgia, 'Times New Roman', serif">
+  <rect width="640" height="340" fill="#FFFCF8"/>
+  <rect x="12" y="12" width="616" height="316" rx="18" fill="#F7F1EA"/>
+
+  <!-- Silhouette habillée -->
+  <g transform="translate(130 140)">
+    <rect x="-16" y="60" width="13" height="96" rx="6.5" fill="#454545"/>
+    <rect x="3" y="60" width="13" height="96" rx="6.5" fill="#454545"/>
+    <circle cx="0" cy="-70" r="15" fill="#EBD3C6"/>
+    <path d="M-16 -72a16 16 0 0 1 32 0c-8-6-22-6-32 0z" fill="#454545"/>
+    <!-- couche 1 -->
+    <ellipse cx="0" cy="-2" rx="26" ry="50" fill="#F4E4E2"/>
+    <!-- couche 2 -->
+    <path d="M-30 -48q30-12 60 0l4 60q-34 14-68 0z" fill="#A9B5A0"/>
+    <!-- couche 3 : manteau ouvert -->
+    <path d="M-36 -50l-8 120h30l4-92 14 0 4 92h30l-8-120-14-4-10 18-10-18z" fill="none"/>
+    <path d="M-36 -50q-14 6-22 20l-6 100h40l10-120zM36 -50q14 6 22 20l6 100h-40l-10-120z" fill="#9A5B4E"/>
+    <path d="M-20 -58q20 14 40 0v14q-20 14-40 0z" fill="#F7F1EA"/>
+  </g>
+
+  <!-- Couches -->
+  <g>
+    <circle cx="318" cy="76" r="20" fill="#F4E4E2" stroke="#C58F82" stroke-width="2"/>
+    <text x="318" y="83" text-anchor="middle" font-size="20" font-weight="bold" fill="#454545">1</text>
+    <text x="352" y="74" font-size="21" font-weight="bold" fill="#454545">Couche de base</text>
+    <text x="352" y="98" font-size="16" fill="#5b5b5b">près de la peau, douce et respirante</text>
+
+    <path d="M318 100v26" stroke="#C58F82" stroke-width="2" stroke-dasharray="3 5"/>
+
+    <circle cx="318" cy="168" r="20" fill="#A9B5A0" stroke="#566649" stroke-width="2"/>
+    <text x="318" y="175" text-anchor="middle" font-size="20" font-weight="bold" fill="#454545">2</text>
+    <text x="352" y="166" font-size="21" font-weight="bold" fill="#454545">Couche intermédiaire</text>
+    <text x="352" y="190" font-size="16" fill="#5b5b5b">pull ou gilet souple qui retient la chaleur</text>
+
+    <path d="M318 192v26" stroke="#C58F82" stroke-width="2" stroke-dasharray="3 5"/>
+
+    <circle cx="318" cy="260" r="20" fill="#9A5B4E"/>
+    <text x="318" y="267" text-anchor="middle" font-size="20" font-weight="bold" fill="#FFFCF8">3</text>
+    <text x="352" y="258" font-size="21" font-weight="bold" fill="#454545">Couche extérieure</text>
+    <text x="352" y="282" font-size="16" fill="#5b5b5b">manteau ample ou extensible, vite ouvert</text>
+  </g>
+</svg>

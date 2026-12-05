@@ -1,0 +1,14 @@
+---
+import ArticleCard from './ArticleCard.astro';
+import type { Page } from '../lib/content';
+interface Props { items: Page[]; title?: string }
+const { items, title = 'À lire aussi' } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="related" aria-labelledby="related-titre">
+    <h2 id="related-titre">{title}</h2>
+    <div class="card-grid">
+      {items.map((p) => <ArticleCard entry={p} level={3} />)}
+    </div>
+  </section>
+)}

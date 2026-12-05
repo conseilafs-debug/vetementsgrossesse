@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArticles } from '../../lib/content';
+const articles = await getArticles();
+---
+<BaseLayout
+  title="Articles : s’habiller pendant la grossesse"
+  description="Tous nos articles pratiques sur les vêtements de grossesse : premiers mois, dernier trimestre, budget, tailles, saisons, allaitement et après-accouchement."
+  pageType="CollectionPage"
+  breadcrumbs={[{ name: 'Accueil', href: '/' }, { name: 'Articles' }]}
+>
+  <div class="container page">
+    <header class="page-head">
+      <h1>Articles : s’habiller pendant la grossesse</h1>
+      <p class="lead">Des réponses concrètes à des questions précises, de la première tenue de grossesse à l’après-naissance.</p>
+    </header>
+    <div class="card-grid">
+      {articles.map((a) => <ArticleCard entry={a} />)}
+    </div>
+  </div>
+</BaseLayout>

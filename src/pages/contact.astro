@@ -1,0 +1,32 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config';
+---
+<PageLayout
+  title="Contact"
+  pageType="ContactPage"
+  description={`Contactez la rédaction de ${SITE.brand} par e-mail : question, correction, suggestion de sujet ou demande de partenariat.`}
+  lead="Une question, une correction à signaler ou une idée de sujet ? Écrivez-nous."
+>
+  <p>
+    Vous pouvez nous joindre par e-mail à l’adresse suivante :
+    <a href={`mailto:${SITE.publisher.email}`}><strong>{SITE.publisher.email}</strong></a>
+  </p>
+  <p>
+    Nous ne proposons pas de formulaire en ligne : un message envoyé depuis votre messagerie arrive directement dans la boîte du site, sans passer par un service intermédiaire.
+  </p>
+
+  <h2>Pour que votre message soit traité rapidement</h2>
+  <ul>
+    <li>Indiquez la page concernée (son titre ou son adresse).</li>
+    <li>Précisez s’il s’agit d’une correction, d’une question ou d’une suggestion.</li>
+    <li>N’envoyez pas d’informations médicales personnelles : nous ne pouvons pas donner d’avis de santé.</li>
+  </ul>
+
+  <h2>Ce que nous ne pouvons pas faire</h2>
+  <p>
+    Nous ne vendons aucun produit et nous ne gérons pas les commandes passées sur Amazon.fr. Pour toute question sur un achat, un retour ou une livraison, rapprochez-vous directement du vendeur ou du service client concerné.
+  </p>
+
+  <p class="small">Vos données sont traitées conformément à la <a href="/politique-de-confidentialite/">politique de confidentialité</a>.</p>
+</PageLayout>

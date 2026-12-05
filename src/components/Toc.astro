@@ -1,0 +1,14 @@
+---
+interface Props { items: { depth: number; slug: string; text: string }[] }
+const { items } = Astro.props;
+---
+{items.length > 0 && (
+  <nav class="toc" aria-labelledby="toc-title">
+    <p class="toc-title" id="toc-title">Sommaire</p>
+    <ol>
+      {items.map((h) => (
+        <li class:list={{ sub: h.depth === 3 }}><a href={`#${h.slug}`}>{h.text}</a></li>
+      ))}
+    </ol>
+  </nav>
+)}

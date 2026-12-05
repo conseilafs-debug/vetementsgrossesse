@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" font-family="Georgia, 'Times New Roman', serif">
+  <rect width="640" height="340" fill="#FFFCF8"/>
+  <rect x="12" y="12" width="616" height="316" rx="18" fill="#F7F1EA"/>
+  <defs>
+    <path id="all-top" d="M-40 -60q10-10 26-12 14 14 28 0 16 2 26 12l12 50-16 6-2 62h-68l-2-62-16-6z"/>
+  </defs>
+
+  <!-- Boutonné -->
+  <g transform="translate(88 150)">
+    <use href="#all-top" fill="#E8C9C9"/>
+    <path d="M0 -58v116" stroke="#C58F82" stroke-width="2"/>
+    <g fill="#9A5B4E"><circle cx="0" cy="-42" r="3.5"/><circle cx="0" cy="-22" r="3.5"/><circle cx="0" cy="-2" r="3.5"/><circle cx="0" cy="18" r="3.5"/><circle cx="0" cy="38" r="3.5"/></g>
+  </g>
+  <!-- Croisé -->
+  <g transform="translate(248 150)">
+    <use href="#all-top" fill="#A9B5A0"/>
+    <path d="M-14 -72l30 80M14 -72l-30 80" stroke="#566649" stroke-width="3" fill="none"/>
+    <path d="M-34 8q34 10 68 0" stroke="#566649" stroke-width="3" fill="none"/>
+    <path d="M30 8q14 6 8 26M30 8q-4 12 2 26" stroke="#566649" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- Superposé -->
+  <g transform="translate(408 150)">
+    <use href="#all-top" fill="#C58F82"/>
+    <path d="M-34 -16q34 14 68 0l-2 74h-64z" fill="#F4E4E2"/>
+    <path d="M-34 -16q34 14 68 0" stroke="#9A5B4E" stroke-width="3" fill="none"/>
+    <path d="M-10 -4v-18m0 0l-5 6m5-6l5 6" stroke="#9A5B4E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Fente / zip -->
+  <g transform="translate(568 150)">
+    <use href="#all-top" fill="#E8C9C9"/>
+    <path d="M-20 -44v22M20 -44v22" stroke="#9A5B4E" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-14 -56q14 10 28 0" stroke="#C58F82" stroke-width="2" fill="none"/>
+  </g>
+
+  <g fill="#454545" text-anchor="middle" font-size="20" font-weight="bold">
+    <text x="88" y="290">Boutonné</text>
+    <text x="248" y="290">Croisé</text>
+    <text x="408" y="290">Superposé</text>
+    <text x="568" y="290">Fente discrète</text>
+  </g>
+  <g fill="#5b5b5b" text-anchor="middle" font-size="15">
+    <text x="88" y="312">on ouvre du haut</text>
+    <text x="248" y="312">le col s’écarte</text>
+    <text x="408" y="312">on soulève la couche</text>
+    <text x="568" y="312">ouverture camouflée</text>
+  </g>
+</svg>

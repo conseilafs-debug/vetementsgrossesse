@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" font-family="Georgia, 'Times New Roman', serif">
+  <rect width="640" height="340" fill="#FFFCF8"/>
+  <rect x="12" y="12" width="616" height="316" rx="18" fill="#F7F1EA"/>
+
+  <!-- Bandeau haut -->
+  <g transform="translate(120 140)">
+    <ellipse cx="0" cy="-8" rx="46" ry="62" fill="#E8C9C9"/>
+    <path d="M-52 40q52 24 104 0l6 70h-116z" fill="#8EA2B6"/>
+    <path d="M-47 -22q47-20 94 0l5 72q-52 18-104 0z" fill="#A9B5A0"/>
+    <path d="M-47 -22q47-20 94 0" stroke="#566649" stroke-width="3" fill="none"/>
+  </g>
+  <!-- Bandeau bas -->
+  <g transform="translate(320 140)">
+    <ellipse cx="0" cy="-8" rx="46" ry="62" fill="#E8C9C9"/>
+    <circle cx="0" cy="2" r="30" fill="#C58F82" opacity=".55"/>
+    <path d="M-52 40q52 24 104 0l6 70h-116z" fill="#8EA2B6"/>
+    <path d="M-53 40q53 24 106 0l0 22q-53 24-106 0z" fill="#C58F82"/>
+  </g>
+  <!-- Taille élastique -->
+  <g transform="translate(520 140)">
+    <ellipse cx="0" cy="-8" rx="46" ry="62" fill="#E8C9C9"/>
+    <circle cx="0" cy="2" r="30" fill="#C58F82" opacity=".55"/>
+    <path d="M-52 40q52 24 104 0l6 70h-116z" fill="#8EA2B6"/>
+    <path d="M-52 38q52 22 104 0l0 9q-52 22-104 0z" fill="#9A5B4E"/>
+    <path d="M-30 46l6 8M-10 52l3 8M10 52l-3 8M30 46l-6 8" stroke="#F7F1EA" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <g fill="#454545" text-anchor="middle" font-size="21" font-weight="bold">
+    <text x="120" y="272">Bandeau haut</text>
+    <text x="320" y="272">Bandeau bas</text>
+    <text x="520" y="272">Taille élastique</text>
+  </g>
+  <g fill="#5b5b5b" text-anchor="middle" font-size="16">
+    <text x="120" y="297">recouvre le ventre</text>
+    <text x="320" y="297">se place sous le ventre</text>
+    <text x="520" y="297">réglable, plus fine</text>
+  </g>
+</svg>

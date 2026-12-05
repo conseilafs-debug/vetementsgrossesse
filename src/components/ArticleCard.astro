@@ -1,0 +1,17 @@
+---
+import { categoryMap, pageUrl, readingTime, kindLabel, type Page } from '../lib/content';
+interface Props { entry: Page; level?: 2 | 3 | 4 }
+const { entry, level = 3 } = Astro.props;
+const cats = await categoryMap();
+const cat = cats[entry.data.categories[0]];
+const Tag = `h${level}` as 'h2' | 'h3' | 'h4';
+---
+<article class="card">
+  <p class="card-kicker">
+    <span class:list={['chip', { 'chip-guide': entry.collection === 'guides' }]}>{kindLabel(entry)}</span>
+    {cat && <span class="card-cat">{cat.data.short}</span>}
+  </p>
+  <Tag class="card-title"><a href={pageUrl(entry)}>{entry.data.title}</a></Tag>
+  <p class="card-text">{entry.data.description}</p>
+  <p class="card-meta">{readingTime(entry)} min de lecture</p>
+</article>

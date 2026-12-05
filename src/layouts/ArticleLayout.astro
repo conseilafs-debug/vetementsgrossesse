@@ -1,0 +1,111 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Toc from '../components/Toc.astro';
+import Illustration from '../components/Illustration.astro';
+import ProductBlock from '../components/ProductBlock.astro';
+import Faq from '../components/Faq.astro';
+import RelatedList from '../components/RelatedList.astro';
+import AffiliateNotice from '../components/AffiliateNotice.astro';
+import { SITE } from '../config';
+import { categoryMap, formatDate, getGuides, kindLabel, pageUrl, readingTime, resolveRelated, type Page } from '../lib/content';
+import { articleNode, faqNode, origin } from '../lib/schema';
+
+interface Props { entry: Page }
+const { entry } = Astro.props;
+
+const { Content, headings } = await render(entry);
+const cats = await categoryMap();
+const isGuide = entry.collection === 'guides';
+const url = pageUrl(entry);
+const base = origin(Astro.site);
+const mainCat = cats[entry.data.categories[0]];
+const related = await resolveRelated(entry);
+const guideEntry = entry.data.guide
+  ? (await getGuides()).find((g) => g.id === entry.data.guide)
+  : undefined;
+
+const tocItems = headings
+  .filter((h) => h.depth === 2 || h.depth === 3)
+  .map((h) => ({ depth: h.depth, slug: h.slug, text: h.text }));
+if (entry.data.produits.length) tocItems.push({ depth: 2, slug: 'selection-amazon', text: 'Où chercher ces pièces sur Amazon.fr' });
+if (entry.data.faq.length) tocItems.push({ depth: 2, slug: 'faq-titre', text: 'Questions fréquentes' });
+
+const crumbs = [
+  { name: 'Accueil', href: '/' },
+  isGuide ? { name: 'Guides d’achat', href: '/guides/' } : { name: 'Articles', href: '/articles/' },
+  ...(mainCat ? [{ name: mainCat.data.short, href: `/categories/${mainCat.id}/` }] : []),
+  { name: entry.data.title },
+];
+
+const schema: Record<string, unknown>[] = [
+  articleNode({
+    base,
+    url: `${base}${url}`,
+    type: isGuide ? 'Article' : 'BlogPosting',
+    title: entry.data.title,
+    description: entry.data.description,
+    published: entry.data.date,
+    modified: entry.data.updated,
+  }),
+];
+if (SITE.faqSchema && entry.data.faq.length) schema.push(faqNode(entry.data.faq));
+---
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  ogType="article"
+  breadcrumbs={crumbs}
+  schema={schema}
+>
+  <div class="container article-wrap">
+    <article class="article">
+      <header class="article-head">
+        <p class="card-kicker">
+          <span class:list={['chip', { 'chip-guide': isGuide }]}>{kindLabel(entry)}</span>
+          {entry.data.categories.map((c) => cats[c] && <a class="chip chip-link" href={`/categories/${c}/`}>{cats[c].data.short}</a>)}
+        </p>
+        <h1>{entry.data.title}</h1>
+        <p class="lead">{entry.data.description}</p>
+        <p class="article-meta">
+          Publié le <time datetime={entry.data.date.toISOString().slice(0, 10)}>{formatDate(entry.data.date)}</time>
+          {entry.data.updated && <> · Mis à jour le <time datetime={entry.data.updated.toISOString().slice(0, 10)}>{formatDate(entry.data.updated)}</time></>}
+          · {readingTime(entry)} min de lecture · Rédaction {SITE.brand}
+        </p>
+      </header>
+
+      <AffiliateNotice compact />
+
+      {entry.data.illustration && (
+        <Illustration
+          name={entry.data.illustration}
+          alt={entry.data.illustrationAlt ?? entry.data.title}
+          caption={entry.data.illustrationCaption}
+        />
+      )}
+
+      <Toc items={tocItems} />
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <ProductBlock produits={entry.data.produits} />
+      <Faq faq={entry.data.faq} />
+
+      {guideEntry && (
+        <aside class="callout guide-cta">
+          <strong>Aller plus loin :</strong> notre <a href={pageUrl(guideEntry)}>{guideEntry.data.title}</a> compare les types de produits et les critères de choix.
+        </aside>
+      )}
+
+      <aside class="callout attention" aria-label="Avertissement">
+        <strong>Information générale.</strong> Ces conseils portent sur le confort vestimentaire et ne remplacent pas l’avis d’un médecin, d’une sage-femme ou d’un autre professionnel de santé. En cas de gêne, de douleur, de gonflement soudain ou de doute, parlez-en à votre suivi médical.
+      </aside>
+
+      <AffiliateNotice />
+    </article>
+
+    <RelatedList items={related} />
+  </div>
+</BaseLayout>
