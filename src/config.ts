@@ -33,7 +33,7 @@ export const SITE = {
   ga4Id: '',
 
   /** Jeton de vérification Google Search Console (balise meta) — optionnel. */
-  gscVerification: '',
+  gscVerification: '8Eum5sM8CKG_pU2vkQdgZWC1FIMhZrVIEEI3VE8otf8',
 
   /**
    * FAQPage JSON-LD : désactivé par défaut. Google réserve l'affichage enrichi des FAQ
